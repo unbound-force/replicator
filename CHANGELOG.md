@@ -89,6 +89,12 @@ this project adheres to [Semantic Versioning](https://semver.org/).
   - Spec: `openspec/changes/init-smart-sync/specs/agentkit-scaffolding/spec.md`
 
 ### Security
+- Go bumped to 1.26.12 to clear GO-2026-7052, GO-2026-7051, and GO-2026-7049
+  (excessive CPU in `ReverseProxy` trailer forwarding, excessive CPU in IDNA
+  processing, and HTTPS proxy HTTP/2 connection pooling, all in `net/http`).
+  This is a patch bump inside the 1.26.9-or-later baseline established for
+  issue #131; CI reads the toolchain from `go.mod`, so no workflow change is
+  needed.
 - Go bumped to 1.26.11 to clear GO-2026-6859 (HTTP/1 server crash due to
   MaxBytesReader header race in `net/http`). This is a patch bump inside the
   1.26.9-or-later baseline established for issue #131; CI reads the toolchain
